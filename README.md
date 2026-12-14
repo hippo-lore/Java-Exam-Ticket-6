@@ -55,3 +55,46 @@ java -cp out Main
 javac -encoding UTF-8 -cp out -d out src/test/java/ProjectSmokeTest.java
 java -cp out ProjectSmokeTest
 ```
+
+## Вебверсія
+
+Вебінтерфейс працює на вбудованому `HttpServer` із Java 17; Swing-застосунок і його класи залишаються доступними. Вебверсія надає редагування оцінок, середній бал, відсоток успішності, кількість хорошистів і відмінників, а також збереження, завантаження та імпорт файлу `students.txt`.
+
+Запустити локально:
+
+```bash
+mkdir -p out
+javac --add-modules jdk.httpserver -encoding UTF-8 -d out \
+  src/main/java/model/*.java src/main/java/service/*.java \
+  src/main/java/Main.java src/main/java/WebServer.java
+cp -R src/main/resources/. out/
+PORT=8080 STUDENTS_FILE=students.txt java --add-modules jdk.httpserver -cp out WebServer
+```
+
+Відкрийте <http://localhost:8080>. Файл має формат `ПІБ;математика;англійська;програмування`, кодування UTF-8. Кнопка «Зберегти зміни» записує дані на сервері, «Завантажити збережене» читає їх назад; окремо можна імпортувати текстовий файл із пристрою або завантажити поточні дані. Розмір файлу обмежено 1 МБ.
+
+### Розгортання на Render
+
+1. Створіть Pull Request і злийте зміни до гілки репозиторію, яку плануєте розгортати.
+2. У Render виберіть **New → Blueprint**, під'єднайте репозиторій і підтвердьте використання `render.yaml`.
+3. Blueprint створить Docker web service зі сховищем для `/var/data`. Змонтований диск зберігає `students.txt` під час перезапусків і повторних розгортань; для нього потрібен платний план Render Starter або вище.
+4. Після завершення розгортання відкрийте URL сервісу. Render надає змінну `PORT`; вебсервер слухає `0.0.0.0`, а дані зберігаються у `/var/data/students.txt`.
+
+Для локальної перевірки Docker-образу:
+
+```bash
+docker build -t java-exam-ticket-6 .
+docker run --rm -p 8080:8080 -v "$PWD/data:/var/data" java-exam-ticket-6
+```
+
+### Перевірки
+
+```bash
+mkdir -p out
+javac --add-modules jdk.httpserver -encoding UTF-8 -d out \
+  src/main/java/model/*.java src/main/java/service/*.java \
+  src/main/java/Main.java src/main/java/WebServer.java \
+  src/test/java/ProjectSmokeTest.java src/test/java/WebServerTest.java
+java -cp out ProjectSmokeTest
+java --add-modules jdk.httpserver -cp out:src/main/resources WebServerTest
+```

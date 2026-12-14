@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Облік успішності студентів</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Облік успішності — головна">
+        <span class="brand-mark">ОС</span>
+        <span><strong>Облік успішності</strong><small>Панель керування групою</small></span>
+      </a>
+      <span class="group-pill"><span class="status-dot"></span> ІПЗ-21 · 2024/25</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">ФАКУЛЬТЕТ ІНФОРМАЦІЙНИХ ТЕХНОЛОГІЙ</p>
+      <h1>Успішність студентів</h1>
+      <p class="subtitle">Переглядайте показники групи та редагуйте оцінки в одному місці.</p>
+    </section>
+
+    <section class="stats" aria-label="Загальна статистика">
+      <article class="stat-card"><div class="stat-icon icon-purple">∑</div><div><p>Середній бал</p><strong id="average">—</strong><small>За всіма студентами</small></div></article>
+      <article class="stat-card"><div class="stat-icon icon-green">↗</div><div><p>Успішність</p><strong id="success-rate">—</strong><small>Не менше 60 з кожного предмета</small></div></article>
+      <article class="stat-card"><div class="stat-icon icon-blue">★</div><div><p>Хорошисти</p><strong id="good-count">—</strong><small>Усі оцінки — від 74 балів</small></div></article>
+      <article class="stat-card"><div class="stat-icon icon-amber">✦</div><div><p>Відмінники</p><strong id="excellent-count">—</strong><small>Усі оцінки — від 90 балів</small></div></article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div><h2>Список студентів</h2><p id="student-count">Завантаження даних…</p></div>
+        <div class="actions">
+          <button class="button button-quiet" id="load-button" type="button">Завантажити збережене</button>
+          <button class="button button-primary" id="save-button" type="button"><span aria-hidden="true">↓</span> Зберегти зміни</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Студент</th><th>Математика</th><th>Англійська</th><th>Програмування</th><th>Середній бал</th></tr></thead>
+          <tbody id="student-rows"><tr><td class="empty" colspan="5">Завантаження…</td></tr></tbody>
+        </table>
+      </div>
+      <div class="panel-footer">
+        <span><span class="edit-mark">✎</span> Натисніть на оцінку, щоб відредагувати її (0–100)</span>
+        <div class="file-actions">
+          <label class="button button-quiet upload-button">Завантажити файл<input id="file-input" type="file" accept=".txt,text/plain"></label>
+          <a class="button button-quiet" href="/api/download">Завантажити файл на пристрій</a>
+        </div>
+      </div>
+    </section>
+    <p class="notice" id="notice" role="status" aria-live="polite"></p>
+    <footer>Дані зберігаються у файлі студентів на сервері. Формат файлу: ПІБ;математика;англійська;програмування.</footer>
+  </main>
+</body>
+</html>
