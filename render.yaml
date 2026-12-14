@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: java-exam-ticket-6
+    runtime: docker
+    plan: starter
+    healthCheckPath: /
+    disk:
+      name: student-data
+      mountPath: /var/data
+      sizeGB: 1
